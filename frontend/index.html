@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca — Gestão de acervo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+  <header class="top">
+    <div><p class="eyebrow">PROJETO FULL STACK</p><h1>Biblioteca<span>.</span></h1><p class="subtitle">Gerencie usuários, livros e empréstimos em um só lugar.</p></div>
+    <span id="connection" class="status" role="status">Verificando API...</span>
+  </header>
+  <section class="stats" aria-label="Resumo do acervo">
+    <div class="stat"><span>Usuários</span><strong id="count-users">—</strong></div>
+    <div class="stat"><span>Títulos cadastrados</span><strong id="count-books">—</strong></div>
+    <div class="stat"><span>Exemplares disponíveis</span><strong id="count-available">—</strong></div>
+    <div class="stat"><span>Empréstimos em aberto</span><strong id="count-loans">—</strong></div>
+    <div class="stat"><span>Em atraso</span><strong id="count-late">—</strong></div>
+  </section>
+  <nav class="tabs" aria-label="Seções da biblioteca">
+    <button class="tab selected" data-tab="users" aria-pressed="true">Usuários</button>
+    <button class="tab" data-tab="books" aria-pressed="false">Livros</button>
+    <button class="tab" data-tab="loans" aria-pressed="false">Empréstimos</button>
+  </nav>
+  <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+  <section id="users" class="section">
+    <div class="panel"><h2 id="user-heading">Cadastrar usuário</h2>
+      <form id="user-form">
+        <div class="field"><label for="user-name">Nome completo</label><input id="user-name" name="name" maxlength="100" required placeholder="Ex.: Maria Silva"></div>
+        <div class="field"><label for="user-email">E-mail</label><input id="user-email" name="email" type="email" maxlength="150" required placeholder="maria@exemplo.com"></div>
+        <div class="field"><label for="user-phone">Telefone (opcional)</label><input id="user-phone" name="phone" type="tel" maxlength="30" placeholder="(00) 00000-0000"></div>
+        <div class="form-actions"><button type="submit">Cadastrar usuário</button><button type="button" class="secondary cancel" hidden>Cancelar edição</button></div>
+      </form>
+    </div>
+    <div class="section-heading"><div><p class="eyebrow">CADASTROS</p><h2>Usuários cadastrados</h2></div><input class="search" id="user-search" type="search" placeholder="Buscar usuário" aria-label="Buscar usuário"></div>
+    <div id="user-list" class="items"><p class="empty">Carregando...</p></div>
+  </section>
+  <section id="books" class="section" hidden>
+    <div class="panel"><h2 id="book-heading">Cadastrar livro</h2>
+      <form id="book-form">
+        <div class="field"><label for="book-title">Título</label><input id="book-title" name="title" maxlength="150" required placeholder="Ex.: Dom Casmurro"></div>
+        <div class="field"><label for="book-author">Autor</label><input id="book-author" name="author" maxlength="100" required placeholder="Machado de Assis"></div>
+        <div class="field"><label for="book-category">Categoria (opcional)</label><input id="book-category" name="category" maxlength="80" placeholder="Romance"></div>
+        <div class="field"><label for="book-quantity">Quantidade de exemplares</label><input id="book-quantity" name="quantity" type="number" min="1" max="9999" step="1" value="1" required></div>
+        <div class="form-actions"><button type="submit">Cadastrar livro</button><button type="button" class="secondary cancel" hidden>Cancelar edição</button></div>
+      </form>
+    </div>
+    <div class="section-heading"><div><p class="eyebrow">ACERVO</p><h2>Livros cadastrados</h2></div><input class="search" id="book-search" type="search" placeholder="Buscar livro ou autor" aria-label="Buscar livro"></div>
+    <div id="book-list" class="items"><p class="empty">Carregando...</p></div>
+  </section>
+  <section id="loans" class="section" hidden>
+    <div class="panel"><h2>Registrar empréstimo</h2>
+      <form id="loan-form">
+        <div class="field"><label for="loan-user">Usuário</label><select id="loan-user" name="userId" required><option value="">Selecione um usuário</option></select></div>
+        <div class="field"><label for="loan-book">Livro disponível</label><select id="loan-book" name="bookId" required><option value="">Selecione um livro</option></select></div>
+        <div class="field"><label for="loan-due">Previsão de devolução</label><input id="loan-due" name="dueDate" type="date" required></div>
+        <div class="form-actions"><button type="submit">Registrar empréstimo</button></div>
+      </form><p class="hint" id="loan-hint"></p>
+    </div>
+    <div class="section-heading"><div><p class="eyebrow">MOVIMENTAÇÕES</p><h2>Histórico de empréstimos</h2></div><div class="filters"><input class="search" id="loan-search" type="search" placeholder="Buscar livro ou usuário" aria-label="Buscar empréstimo"><select id="loan-filter" aria-label="Filtrar empréstimos"><option value="">Todos</option><option>Ativo</option><option>Atrasado</option><option>Devolvido</option></select></div></div>
+    <div id="loan-list" class="items"><p class="empty">Carregando...</p></div>
+  </section>
+  <footer>Front-end HTML, CSS e JavaScript · Back-end Node.js + Express</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
