@@ -1,7 +1,7 @@
 // Quando a API é publicada separadamente, altere a URL abaixo.
 // Na execução integrada, usa automaticamente a mesma origem (porta 3000).
 const API_BASE_URL = location.protocol !== 'file:' && location.port !== '5500' && location.port !== '5501'
-  ? location.origin : 'http://localhost:3000';
+  ? location.origin : 'https://biblioteca-wp0q.onrender.com';
 const $ = selector => document.querySelector(selector);
 const state = { users: [], books: [], loans: [] };
 const editing = { users: null, books: null };
